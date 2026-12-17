@@ -1,0 +1,183 @@
+// Q10. Library Management (Hierarchical + Multilevel)
+import java.util.ArrayList;
+import java.util.List;
+
+abstract class LibraryItem {
+    static int totalCreated = 0;
+
+    int id;
+    String title;
+    int year;
+
+    LibraryItem() {
+        this(0, "Untitled", 0);
+    }
+
+    LibraryItem(int id, String title, int year) {
+        this.id = id;
+        this.title = title;
+        this.year = year;
+        totalCreated++;
+    }
+
+    // Copy constructor for common LibraryItem fields
+    LibraryItem(LibraryItem other) {
+        this(other.id, other.title, other.year);
+    }
+
+    void display() {
+        System.out.println("ID: " + id + ", Title: " + title
+            + ", Year: " + year);
+    }
+
+    abstract double lateFee(int days);
+
+    boolean canBeBorrowed() {
+        return true;
+    }
+}
+
+class Book extends LibraryItem {
+    String author;
+    int pages;
+
+    Book() {
+        super();
+        author = "Unknown";
+        pages = 0;
+    }
+
+    Book(int id, String title, int year, String author, int pages) {
+        super(id, title, year);
+        this.author = author;
+        this.pages = pages;
+    }
+
+    Book(Book other) {
+        super(other);
+        this.author = other.author;
+        this.pages = other.pages;
+    }
+
+    @Override
+    void display() {
+        super.display();
+        System.out.println("Author: " + author + ", Pages: " + pages);
+    }
+
+    @Override
+    double lateFee(int days) {
+        return days * 2.0;
+    }
+}
+
+class ReferenceBook extends Book {
+    int edition;
+    boolean isRestricted;
+
+    ReferenceBook(int id, String title, int year, String author,
+                  int pages, int edition, boolean isRestricted) {
+        super(id, title, year, author, pages);
+        this.edition = edition;
+        this.isRestricted = isRestricted;
+    }
+
+    ReferenceBook(ReferenceBook other) {
+        super(other);
+        this.edition = other.edition;
+        this.isRestricted = other.isRestricted;
+    }
+
+    @Override
+    void display() {
+        super.display();
+        System.out.println("Edition: " + edition
+            + ", Restricted: " + isRestricted);
+    }
+
+    @Override
+    double lateFee(int days) {
+        return 0.0; // Not borrowable, so no borrowing late fee.
+    }
+
+    @Override
+    boolean canBeBorrowed() {
+        return !isRestricted;
+    }
+}
+
+class Magazine extends LibraryItem {
+    int issueNumber;
+    String publisher;
+
+    Magazine() {
+        super();
+        issueNumber = 0;
+        publisher = "Unknown";
+    }
+
+    Magazine(int id, String title, int year,
+             int issueNumber, String publisher) {
+        super(id, title, year);
+        this.issueNumber = issueNumber;
+        this.publisher = publisher;
+    }
+
+    Magazine(Magazine other) {
+        super(other);
+        this.issueNumber = other.issueNumber;
+        this.publisher = other.publisher;
+    }
+
+    @Override
+    void display() {
+        super.display();
+        System.out.println("Issue: " + issueNumber
+            + ", Publisher: " + publisher);
+    }
+
+    @Override
+    double lateFee(int days) {
+        return days * 1.0;
+    }
+}
+
+public class Q10_Library_Management {
+    public static void main(String[] args) {
+        List<LibraryItem> items = new ArrayList<>();
+
+        Book book = new Book(1, "Java Basics", 2024, "Ravi", 350);
+        ReferenceBook reference =
+            new ReferenceBook(2, "Encyclopedia", 2023,
+                              "Editorial Team", 900, 3, true);
+        Magazine magazine =
+            new Magazine(3, "Tech Monthly", 2025, 12, "Tech Press");
+
+        // Duplicate an existing book record for another branch.
+        Book bookCopy = new Book(book);
+
+        // Quick placeholder magazine entry.
+        Magazine placeholder = new Magazine();
+
+        items.add(book);
+        items.add(reference);
+        items.add(magazine);
+        items.add(bookCopy);
+        items.add(placeholder);
+
+        for (LibraryItem item : items) {
+            item.display();
+
+            if (item.canBeBorrowed()) {
+                System.out.println("Late fee for 5 days: Rs. "
+                    + item.lateFee(5));
+            } else {
+                System.out.println("Cannot be borrowed; late fee: Rs. 0.0");
+            }
+            System.out.println("--------------------");
+        }
+
+        System.out.println("Total library items created: "
+            + LibraryItem.totalCreated);
+    }
+}

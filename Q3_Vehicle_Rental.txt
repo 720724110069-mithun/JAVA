@@ -1,0 +1,89 @@
+// Q3. Vehicle Rental
+class Vehicle {
+    int registrationNumber;
+    String brand;
+    double rentPerDay;
+
+    Vehicle() {
+        System.out.println("Vehicle: default constructor");
+        registrationNumber = 0;
+        brand = "Not assigned";
+        rentPerDay = 0.0;
+    }
+
+    Vehicle(int registrationNumber, String brand, double rentPerDay) {
+        System.out.println("Vehicle: parameterized constructor");
+        this.registrationNumber = registrationNumber;
+        this.brand = brand;
+        this.rentPerDay = rentPerDay;
+    }
+
+    Vehicle(Vehicle other) {
+        System.out.println("Vehicle: copy constructor");
+        this.registrationNumber = other.registrationNumber;
+        this.brand = other.brand;
+        this.rentPerDay = other.rentPerDay;
+    }
+}
+
+class Car extends Vehicle {
+    int seats;
+    boolean ac;
+
+    Car() {
+        super();
+        System.out.println("Car: default constructor");
+        seats = 0;
+        ac = false;
+    }
+
+    Car(int registrationNumber, String brand, double rentPerDay,
+        int seats, boolean ac) {
+        super(registrationNumber, brand, rentPerDay);
+        System.out.println("Car: parameterized constructor");
+        this.seats = seats;
+        this.ac = ac;
+    }
+
+    Car(Car other) {
+        super(other);
+        System.out.println("Car: copy constructor");
+        this.seats = other.seats;
+        this.ac = other.ac;
+    }
+
+    double calculateRent(int days) {
+        double total = rentPerDay * days;
+        if (ac) {
+            total *= 1.10; // Add 10% AC surcharge
+        }
+        return total;
+    }
+
+    void display() {
+        System.out.println(registrationNumber + " " + brand
+            + " seats=" + seats + " AC=" + ac
+            + " daily rent=" + rentPerDay);
+    }
+
+    public static void main(String[] args) {
+        System.out.println("Full details:");
+        Car c1 = new Car(101, "Toyota", 2000, 5, true);
+
+        System.out.println("\\nPlaceholder:");
+        Car c2 = new Car();
+
+        System.out.println("\\nCopied car:");
+        Car c3 = new Car(c1);
+
+        c1.display();
+        System.out.println("Rent for 3 days: " + c1.calculateRent(3));
+    }
+}
+
+/*
+Answer:
+The Vehicle constructor runs before the Car constructor.
+Java initializes the parent part of an object before the child part,
+so the inherited Vehicle fields are ready before Car's fields are set.
+*/

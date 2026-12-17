@@ -1,0 +1,70 @@
+// Q5. Online Shopping Product Chain
+class Product {
+    int id;
+    String name;
+    double price;
+
+    Product(int id, String name, double price) {
+        this.id = id;
+        this.name = name;
+        this.price = price;
+    }
+
+    double finalPrice() {
+        return price;
+    }
+}
+
+class ElectronicProduct extends Product {
+    int warrantyMonths;
+    String brand;
+
+    ElectronicProduct(int id, String name, double price,
+                      int warrantyMonths, String brand) {
+        super(id, name, price);
+        this.warrantyMonths = warrantyMonths;
+        this.brand = brand;
+    }
+
+    @Override
+    double finalPrice() {
+        // ElectronicProduct adds 18% GST to the base product price.
+        return super.finalPrice() * 1.18;
+    }
+}
+
+class Smartphone extends ElectronicProduct {
+    int ramGB;
+    int storageGB;
+    int batteryMah;
+    double exchangeDiscount;
+
+    Smartphone(int id, String name, double price, int warrantyMonths,
+               String brand, int ramGB, int storageGB, int batteryMah,
+               double exchangeDiscount) {
+        super(id, name, price, warrantyMonths, brand);
+        this.ramGB = ramGB;
+        this.storageGB = storageGB;
+        this.batteryMah = batteryMah;
+        this.exchangeDiscount = exchangeDiscount;
+    }
+
+    @Override
+    double finalPrice() {
+        // Product supplies base price; ElectronicProduct adds GST;
+        // Smartphone subtracts the flat exchange discount last.
+        return super.finalPrice() - exchangeDiscount;
+    }
+}
+
+public class Q5_Online_Shopping_Product_Chain {
+    public static void main(String[] args) {
+        Smartphone phone = new Smartphone(
+            1, "Galaxy Phone", 50000, 24, "Samsung",
+            8, 256, 5000, 5000);
+
+        System.out.println("Smartphone: " + phone.name);
+        System.out.println("Brand: " + phone.brand);
+        System.out.println("Final price: " + phone.finalPrice());
+    }
+}

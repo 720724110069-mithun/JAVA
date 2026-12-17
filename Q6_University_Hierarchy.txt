@@ -1,0 +1,78 @@
+// Q6. University Hierarchy
+// Java has no deterministic destructor. AutoCloseable + try-with-resources
+// is used here to demonstrate predictable cleanup order.
+
+class Institution implements AutoCloseable {
+    String name;
+    String location;
+
+    Institution(String name, String location) {
+        this.name = name;
+        this.location = location;
+        System.out.println("Institution built");
+    }
+
+    @Override
+    public void close() {
+        System.out.println("Institution cleaned up");
+    }
+}
+
+class College extends Institution {
+    String affiliatedUniversity;
+    int numberOfDepartments;
+
+    College(String name, String location, String affiliatedUniversity,
+            int numberOfDepartments) {
+        super(name, location);
+        this.affiliatedUniversity = affiliatedUniversity;
+        this.numberOfDepartments = numberOfDepartments;
+        System.out.println("College built");
+    }
+
+    @Override
+    public void close() {
+        System.out.println("College cleaned up");
+        super.close();
+    }
+}
+
+class Department extends College {
+    String departmentName;
+    String hod;
+
+    Department(String name, String location, String university,
+               int numberOfDepartments, String departmentName, String hod) {
+        super(name, location, university, numberOfDepartments);
+        this.departmentName = departmentName;
+        this.hod = hod;
+        System.out.println("Department built");
+    }
+
+    @Override
+    public void close() {
+        System.out.println("Department cleaned up");
+        super.close();
+    }
+}
+
+public class Q6_University_Hierarchy {
+    public static void main(String[] args) {
+        // Construction: Institution -> College -> Department.
+        // Cleanup: Department -> College -> Institution.
+        try (Department d = new Department(
+                "ABC Institution", "Coimbatore", "Anna University",
+                8, "Information Technology", "Dr. Kumar")) {
+            System.out.println("Department: " + d.departmentName);
+        }
+    }
+}
+
+/*
+Answer:
+The parent setup runs first during construction so inherited fields are
+initialized before child fields. Cleanup is shown in reverse order because
+the child depends on the parent; the child is cleaned before its parent.
+Java does not provide C++-style deterministic destructors. This example
+uses AutoCloseable and try-with-resources for predictable cleanup.
+*/

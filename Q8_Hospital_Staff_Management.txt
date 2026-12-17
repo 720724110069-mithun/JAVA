@@ -1,0 +1,90 @@
+// Q8. Hospital Staff Management
+import java.util.ArrayList;
+import java.util.List;
+
+abstract class Staff {
+    int id;
+    String name;
+    double salary;
+
+    Staff(int id, String name, double salary) {
+        this.id = id;
+        this.name = name;
+        this.salary = salary;
+    }
+
+    abstract double calculatePay();
+
+    void printPayroll() {
+        System.out.printf("%s (ID %d): total pay = %.2f%n",
+                          name, id, calculatePay());
+    }
+}
+
+class Doctor extends Staff {
+    String specialization;
+    double consultationFee;
+
+    Doctor(int id, String name, double salary,
+           String specialization, double consultationFee) {
+        super(id, name, salary);
+        this.specialization = specialization;
+        this.consultationFee = consultationFee;
+    }
+
+    @Override
+    double calculatePay() {
+        int patientsSeen = 20; // Sample monthly patient count
+        return salary + consultationFee * patientsSeen;
+    }
+}
+
+class Nurse extends Staff {
+    String shift;
+    int wardNumber;
+
+    Nurse(int id, String name, double salary, String shift, int wardNumber) {
+        super(id, name, salary);
+        this.shift = shift;
+        this.wardNumber = wardNumber;
+    }
+
+    @Override
+    double calculatePay() {
+        double nightAllowance = shift.equalsIgnoreCase("night") ? 3000 : 0;
+        return salary + nightAllowance;
+    }
+}
+
+class Technician extends Staff {
+    String labName;
+    int certifications;
+
+    Technician(int id, String name, double salary,
+               String labName, int certifications) {
+        super(id, name, salary);
+        this.labName = labName;
+        this.certifications = certifications;
+    }
+
+    @Override
+    double calculatePay() {
+        double certificationBonus = certifications * 500;
+        return salary + certificationBonus;
+    }
+}
+
+public class Q8_Hospital_Staff_Management {
+    public static void main(String[] args) {
+        List<Staff> staffList = new ArrayList<>();
+
+        staffList.add(new Doctor(1, "Dr. Arun", 50000, "Cardiology", 200));
+        staffList.add(new Nurse(2, "Meena", 30000, "Night", 4));
+        staffList.add(new Technician(3, "Ravi", 28000, "Blood Lab", 3));
+
+        System.out.println("HOSPITAL PAYROLL");
+        for (Staff staff : staffList) {
+            staff.printPayroll();
+        }
+    }
+}

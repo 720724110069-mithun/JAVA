@@ -1,0 +1,84 @@
+// Q7. Shape Area Calculator
+import java.util.ArrayList;
+import java.util.List;
+
+// Abstract class: a generic Shape has no meaningful area by itself.
+abstract class Shape {
+    String name;
+
+    Shape(String name) {
+        this.name = name;
+    }
+
+    abstract double area();
+}
+
+class Circle extends Shape {
+    double radius;
+
+    Circle(double radius) {
+        super("Circle");
+        this.radius = radius;
+    }
+
+    @Override
+    double area() {
+        return Math.PI * radius * radius;
+    }
+}
+
+class Rectangle extends Shape {
+    double length;
+    double width;
+
+    Rectangle(double length, double width) {
+        super("Rectangle");
+        this.length = length;
+        this.width = width;
+    }
+
+    @Override
+    double area() {
+        return length * width;
+    }
+}
+
+class Triangle extends Shape {
+    double base;
+    double height;
+
+    Triangle(double base, double height) {
+        super("Triangle");
+        this.base = base;
+        this.height = height;
+    }
+
+    @Override
+    double area() {
+        return 0.5 * base * height;
+    }
+}
+
+public class Q7_Shape_Area_Calculator {
+    public static void main(String[] args) {
+        List<Shape> shapes = new ArrayList<>();
+        shapes.add(new Circle(3));
+        shapes.add(new Rectangle(4, 5));
+        shapes.add(new Triangle(6, 4));
+
+        Shape largest = null;
+
+        // Polymorphism: each object's own area() method is called.
+        for (Shape shape : shapes) {
+            System.out.printf("%s area: %.2f%n",
+                              shape.name, shape.area());
+
+            if (largest == null || shape.area() > largest.area()) {
+                largest = shape;
+            }
+        }
+
+        System.out.printf("Largest shape: %s (%.2f)%n",
+                          largest.name, largest.area());
+    }
+}

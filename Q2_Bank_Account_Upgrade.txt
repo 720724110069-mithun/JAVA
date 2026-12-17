@@ -1,0 +1,71 @@
+// Q2. Bank Account Upgrade
+class BankAccount {
+    int accountNumber;
+    String holderName;
+    double balance;
+
+    BankAccount(int accountNumber, String holderName, double balance) {
+        this.accountNumber = accountNumber;
+        this.holderName = holderName;
+        this.balance = balance;
+    }
+
+    // Copy constructor: copies the three BankAccount fields
+    BankAccount(BankAccount other) {
+        this(other.accountNumber, other.holderName, other.balance);
+    }
+}
+
+class SavingsAccount extends BankAccount {
+    double interestRate;
+    double minimumBalance;
+
+    SavingsAccount(BankAccount existing, double interestRate,
+                   double minimumBalance) {
+        super(existing); // Calls the BankAccount copy constructor
+        this.interestRate = interestRate;
+        this.minimumBalance = minimumBalance;
+    }
+
+    @Override
+    void withdraw(double amount) {
+        if (amount > 0 && balance - amount >= minimumBalance) {
+            balance -= amount;
+            System.out.println("Withdrawal successful: " + amount);
+        } else {
+            System.out.println("Withdrawal rejected: minimum balance rule");
+        }
+    }
+
+    void creditInterest() {
+        double interest = balance * interestRate / 100.0;
+        balance += interest;
+        System.out.println("Interest credited: " + interest);
+    }
+
+    void display() {
+        System.out.println("Account number: " + accountNumber);
+        System.out.println("Holder: " + holderName);
+        System.out.println("Balance: " + balance);
+        System.out.println("Interest rate: " + interestRate + "%");
+        System.out.println("Minimum balance: " + minimumBalance);
+    }
+}
+
+public class Q2_Bank_Account_Upgrade {
+    public static void main(String[] args) {
+        BankAccount oldAccount =
+            new BankAccount(101, "Kishore", 10000);
+
+        SavingsAccount savings =
+            new SavingsAccount(oldAccount, 5, 2000);
+
+        savings.display();
+
+        savings.withdraw(3000); // Successful: balance becomes 7000
+        savings.withdraw(6000); // Rejected: would leave only 1000
+
+        savings.creditInterest(); // 5% of 7000 = 350
+        System.out.println("Final balance: " + savings.balance);
+    }
+}

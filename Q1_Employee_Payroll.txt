@@ -1,0 +1,64 @@
+// Q1. Employee Payroll
+class Employee {
+    int id;
+    String name;
+    double basicSalary;
+
+    // Default constructor: placeholder details
+    Employee() {
+        id = 0;
+        name = "Not Assigned";
+        basicSalary = 0.0;
+    }
+
+    // Parameterized constructor: full employee details
+    Employee(int id, String name, double basicSalary) {
+        this.id = id;
+        this.name = name;
+        this.basicSalary = basicSalary;
+    }
+}
+
+class Manager extends Employee {
+    double bonusPercentage;
+    int teamSize;
+
+    Manager() {
+        super();
+        bonusPercentage = 0.0;
+        teamSize = 0;
+    }
+
+    Manager(int id, String name, double basicSalary,
+            double bonusPercentage, int teamSize) {
+        super(id, name, basicSalary);
+        this.bonusPercentage = bonusPercentage;
+        this.teamSize = teamSize;
+    }
+
+    void display() {
+        double bonus = basicSalary * bonusPercentage / 100.0;
+        double totalSalary = basicSalary + bonus;
+
+        System.out.println("ID: " + id);
+        System.out.println("Name: " + name);
+        System.out.println("Basic salary: " + basicSalary);
+        System.out.println("Bonus percentage: " + bonusPercentage);
+        System.out.println("Team size: " + teamSize);
+        System.out.println("Total salary: " + totalSalary);
+        System.out.println("--------------------");
+    }
+}
+
+public class Q1_Employee_Payroll {
+    public static void main(String[] args) {
+        Manager m1 = new Manager(101, "Kishore", 30000, 10, 5);
+        Manager m2 = new Manager();
+
+        System.out.println("Manager with full details:");
+        m1.display();
+
+        System.out.println("Manager registered without details:");
+        m2.display();
+    }
+}
